@@ -1,0 +1,243 @@
+{
+  "product": "Acme Store Support",
+  "faqs": [
+    {
+      "id": 1,
+      "category": "ordering",
+      "question": "How do I place an order?",
+      "answer": "Add items to your cart, then click the checkout button. On the checkout page, enter your shipping address, choose a payment method, and confirm your order. You will receive an email confirmation with your order number.",
+      "tags": ["buy", "purchase", "checkout", "cart"]
+    },
+    {
+      "id": 2,
+      "category": "ordering",
+      "question": "Can I cancel my order after placing it?",
+      "answer": "Yes. You can cancel an order within 2 hours of placing it as long as it has not been shipped yet. Go to My Orders, find the order, and click Cancel. Once shipped, the order must be returned instead.",
+      "tags": ["cancel", "stop order", "remove order"]
+    },
+    {
+      "id": 3,
+      "category": "ordering",
+      "question": "Can I modify or change my order after checkout?",
+      "answer": "If your order has not been processed for shipping yet, contact support within 2 hours and we can update the shipping address or payment method. Items cannot be added to an existing order once payment is confirmed.",
+      "tags": ["edit", "update", "change", "modify"]
+    },
+    {
+      "id": 4,
+      "category": "shipping",
+      "question": "How long does shipping take?",
+      "answer": "Standard shipping takes 3 to 5 business days. Express shipping takes 1 to 2 business days. Delivery times may be longer for remote areas or during peak seasons such as holidays.",
+      "tags": ["delivery", "time", "how long", "duration"]
+    },
+    {
+      "id": 5,
+      "category": "shipping",
+      "question": "How much does shipping cost?",
+      "answer": "Shipping is free for orders over $50. Standard shipping costs $5.99 and express shipping costs $14.99. Prices are calculated automatically at checkout based on your location.",
+      "tags": ["cost", "price", "fee", "charge"]
+    },
+    {
+      "id": 6,
+      "category": "shipping",
+      "question": "Do you offer international shipping?",
+      "answer": "Yes, we ship to over 60 countries worldwide. International shipping takes 7 to 15 business days and costs are calculated at checkout. Duties and taxes may apply and are the responsibility of the buyer.",
+      "tags": ["overseas", "worldwide", "global", "abroad", "international"]
+    },
+    {
+      "id": 7,
+      "category": "tracking",
+      "question": "How do I track my order?",
+      "answer": "Go to My Orders and click Track next to your order. You will see the live status and a tracking number once the parcel is handed to the carrier. You can also use the tracking link in your shipping confirmation email.",
+      "tags": ["track", "where is my order", "status", "package"]
+    },
+    {
+      "id": 8,
+      "category": "shipping",
+      "question": "My package is delayed, what should I do?",
+      "answer": "Allow up to 2 extra business days for processing. If your package is more than 5 business days late, contact support with your order number and we will investigate with the carrier immediately.",
+      "tags": ["late", "stuck", "not arrived", "delay"]
+    },
+    {
+      "id": 9,
+      "category": "returns",
+      "question": "What is your return policy?",
+      "answer": "You have 30 days from delivery to return any item in its original condition with the tags attached. Some items such as personalized products are not eligible for return. Refunds are issued within 5 business days of receiving the item.",
+      "tags": ["return", "send back", "policy"]
+    },
+    {
+      "id": 10,
+      "category": "returns",
+      "question": "How do I start a return?",
+      "answer": "Go to My Orders, select the item, and click Start Return. Print the prepaid return label, pack the item securely, and drop it off at the carrier location shown. You will get a confirmation email once the return is accepted.",
+      "tags": ["return", "send back", "label", "reverse"]
+    },
+    {
+      "id": 11,
+      "category": "refunds",
+      "question": "How long does a refund take?",
+      "answer": "Refunds are processed within 5 business days after your return arrives at our warehouse. It can then take up to 10 business days for the money to appear on your bank or card statement, depending on your bank.",
+      "tags": ["money back", "reimbursement", "when refund"]
+    },
+    {
+      "id": 12,
+      "category": "refunds",
+      "question": "Where is my refund?",
+      "answer": "Check the status in My Orders under Returns. If it shows Refunded, please allow up to 10 business days for your bank to post the amount. If it still does not appear after that, contact support with your order number.",
+      "tags": ["refund status", "not received", "money"]
+    },
+    {
+      "id": 13,
+      "category": "payments",
+      "question": "Which payment methods do you accept?",
+      "answer": "We accept all major credit and debit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, and bank transfers. Gift cards can also be used at checkout.",
+      "tags": ["pay", "card", "paypal", "payment"]
+    },
+    {
+      "id": 14,
+      "category": "payments",
+      "question": "Why was my payment declined?",
+      "answer": "Payments can be declined due to insufficient funds, bank fraud protection, or an incorrect billing address. Double-check your card details and billing address, or try another payment method. Your bank may also need to approve the transaction.",
+      "tags": ["card declined", "failed payment", "error paying"]
+    },
+    {
+      "id": 15,
+      "category": "payments",
+      "question": "Is my payment information secure?",
+      "answer": "Yes. All payments are processed over encrypted connections (SSL) and we never store your full card number on our servers. Payments are handled by certified payment providers in compliance with PCI standards.",
+      "tags": ["safe", "secure", "privacy", "data"]
+    },
+    {
+      "id": 16,
+      "category": "promotions",
+      "question": "How do I use a promo code?",
+      "answer": "During checkout, enter your code in the Promo Code field and click Apply. The discount will appear in your order summary before you pay. Codes cannot be combined with other offers unless stated otherwise.",
+      "tags": ["coupon", "discount", "voucher", "offer", "code"]
+    },
+    {
+      "id": 17,
+      "category": "promotions",
+      "question": "Why is my promo code not working?",
+      "answer": "Make sure the code is entered exactly as shown, has not expired, and applies to the items in your cart. Some codes are limited to first-time customers or minimum purchase amounts.",
+      "tags": ["invalid", "not working", "expired", "coupon error"]
+    },
+    {
+      "id": 18,
+      "category": "account",
+      "question": "How do I create an account?",
+      "answer": "Click Sign Up on the top right of the page, enter your email address and a password, then confirm your email address via the link we send you. You can also sign up with Google for one-click access.",
+      "tags": ["register", "signup", "new account", "sign up"]
+    },
+    {
+      "id": 19,
+      "category": "account",
+      "question": "I forgot my password, how do I reset it?",
+      "answer": "Click Sign In, then select Forgot Password. Enter the email address linked to your account and we will send you a reset link that is valid for 30 minutes. If you do not see the email, check your spam folder.",
+      "tags": ["forgot password", "reset", "login problem", "can't sign in"]
+    },
+    {
+      "id": 20,
+      "category": "account",
+      "question": "How do I delete my account?",
+      "answer": "Go to Account Settings and select Delete Account. You will be asked to confirm. Your personal data is removed within 30 days, but order history required for tax and warranty purposes is kept as required by law.",
+      "tags": ["remove account", "close account", "delete"]
+    },
+    {
+      "id": 21,
+      "category": "account",
+      "question": "How do I update my email address or phone number?",
+      "answer": "Log in and go to Account Settings. Under Profile, you can change your contact email, phone number, and notification preferences. Changes apply to new orders immediately.",
+      "tags": ["change email", "update contact", "profile"]
+    },
+    {
+      "id": 22,
+      "category": "products",
+      "question": "Are your products covered by a warranty?",
+      "answer": "Yes. All electronics come with a 2-year manufacturer warranty. Other products come with a 1-year warranty. Warranty claims can be started from My Orders under Product Support.",
+      "tags": ["guarantee", "warranty claim", "defect", "broken"]
+    },
+    {
+      "id": 23,
+      "category": "products",
+      "question": "I received a damaged or defective item, what should I do?",
+      "answer": "We are sorry to hear that. Contact support within 48 hours of delivery with a photo of the damage and your order number. We will send a replacement or issue a full refund, whichever you prefer.",
+      "tags": ["broken", "defective", "damaged", "arrived damaged", "faulty"]
+    },
+    {
+      "id": 24,
+      "category": "products",
+      "question": "I received the wrong item in my order. What do I do?",
+      "answer": "Keep the item and contact support with your order number and a photo of what you received. We will arrange a prepaid return and ship the correct item with express delivery at no cost to you.",
+      "tags": ["wrong product", "incorrect item", "mismatch"]
+    },
+    {
+      "id": 25,
+      "category": "products",
+      "question": "Is the product in stock?",
+      "answer": "Stock availability is shown on each product page. If an item shows Out of Stock, use the Notify Me button and we will email you the moment it is back. Pre-orders ship within 2 weeks of the release date.",
+      "tags": ["availability", "sold out", "restock", "back in stock"]
+    },
+    {
+      "id": 26,
+      "category": "gift",
+      "question": "How do I buy or redeem a gift card?",
+      "answer": "Gift cards can be bought from the Gift Cards page in any amount from $10 to $500. To redeem, enter the code at checkout in the Gift Card field. Gift cards do not expire.",
+      "tags": ["giftcard", "gift voucher", "voucher", "redeem"]
+    },
+    {
+      "id": 27,
+      "category": "subscription",
+      "question": "How do I cancel my subscription?",
+      "answer": "Go to My Account, select Subscriptions, and click Cancel. The subscription remains active until the end of the current billing period. You will not be charged again after that.",
+      "tags": ["unsubscribe", "stop subscription", "end subscription"]
+    },
+    {
+      "id": 28,
+      "category": "contact",
+      "question": "How do I contact customer support?",
+      "answer": "Our support team is available 24/7 via live chat on this page and by email at support@acmestore.example. The average response time is under 2 hours. Please have your order number ready.",
+      "tags": ["talk to human", "contact", "help desk", "email"]
+    },
+    {
+      "id": 29,
+      "category": "shipping",
+      "question": "Can I change my shipping address after ordering?",
+      "answer": "Yes, as long as the order has not been shipped yet. Go to My Orders, select the order, and click Edit Address. You can update the address within 2 hours of placing the order.",
+      "tags": ["change address", "delivery address", "wrong address"]
+    },
+    {
+      "id": 30,
+      "category": "invoices",
+      "question": "How do I get an invoice for my order?",
+      "answer": "Download the PDF invoice from My Orders by clicking Invoice next to the order. If you need a VAT invoice for a business, update your tax details in Account Settings before downloading.",
+      "tags": ["receipt", "bill", "vat", "tax invoice"]
+    },
+    {
+      "id": 31,
+      "category": "ordering",
+      "question": "Can I order without creating an account?",
+      "answer": "Yes. Guest checkout is available at the checkout page. You will still receive order confirmations and tracking by email. Note that guest orders cannot be cancelled online — contact support for help.",
+      "tags": ["guest", "no account", "checkout without account"]
+    },
+    {
+      "id": 32,
+      "category": "products",
+      "question": "What is your size guide or product specification?",
+      "answer": "Each product page includes a size chart, materials, dimensions, and full specifications in the Product Details tab. For fit questions, our sizing tool recommends your size based on your measurements.",
+      "tags": ["size", "dimensions", "specs", "specifications", "measurements"]
+    },
+    {
+      "id": 33,
+      "category": "returns",
+      "question": "Who pays for return shipping?",
+      "answer": "Return shipping is free for defective, damaged, or incorrectly delivered items. For change-of-mind returns, a flat return fee of $4.99 is deducted from your refund.",
+      "tags": ["return cost", "return fee", "who pays"]
+    },
+    {
+      "id": 34,
+      "category": "payments",
+      "question": "Can I pay in installments?",
+      "answer": "Yes. Orders above $100 can be split into 3 or 6 monthly installments with no interest when paying with eligible cards. Installment options appear automatically at checkout.",
+      "tags": ["installment", "split payment", "pay monthly", "financing"]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acme Store Assistant</title>
+<style>
+  :root {
+    --bg: #eef0f5;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --user-bubble: linear-gradient(135deg, #4f46e5, #4338ca);
+    --bot-bubble: #f3f4f6;
+    --danger: #dc2626;
+    --shadow: 0 12px 32px rgba(17, 24, 39, 0.10);
+    --ring: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(1000px 420px at 90% -10%, #e0e7ff 0%, transparent 60%),
+                      radial-gradient(800px 380px at -10% 110%, #ede9fe 0%, transparent 55%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .chat {
+    width: 100%; max-width: 640px; height: min(720px, calc(100vh - 40px));
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(6px);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+  }
+  header h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  .messages {
+    flex: 1; overflow-y: auto; padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .row { display: flex; max-width: 85%; }
+  .row.user { align-self: flex-end; }
+  .row.bot { align-self: flex-start; }
+  .bubble {
+    padding: 11px 14px; font-size: 14.5px; line-height: 1.55;
+    border-radius: 16px; white-space: pre-wrap; word-break: break-word;
+    animation: pop .18s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+  .row.user .bubble {
+    background: var(--user-bubble); color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+  .row.bot .bubble {
+    background: var(--bot-bubble); color: var(--text);
+    border-bottom-left-radius: 5px;
+  }
+  .row.bot .bubble.error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+  .match-info { margin-top: 7px; font-size: 11px; color: var(--muted); }
+  .match-info .conf { color: var(--accent); font-weight: 600; }
+  .typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+  .typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+    animation: blink 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+  .chips {
+    padding: 10px 14px; border-top: 1px solid var(--border);
+    display: flex; gap: 8px; overflow-x: auto; flex-wrap: wrap;
+    background: #fafbfc;
+  }
+  .chips.hidden { display: none; }
+  .chip {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 500;
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .15s; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .input-bar {
+    display: flex; gap: 10px; padding: 12px 14px;
+    border-top: 1px solid var(--border); background: #fff;
+  }
+  .input-bar input {
+    flex: 1; border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 14px; font-size: 14.5px; font-family: inherit; color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .input-bar input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+  .send-btn {
+    width: 44px; height: 44px; border: none; border-radius: 12px; cursor: pointer;
+    background: var(--user-bubble); color: #fff; display: grid; place-items: center;
+    transition: all .15s; flex-shrink: 0;
+  }
+  .send-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79,70,229,.4); }
+  .send-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+  footer { padding: 8px; text-align: center; font-size: 11px; color: var(--muted); background: #fafbfc; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="chat">
+  <header>
+    <div class="avatar" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Acme Store Assistant</h1>
+      <div class="status"><span class="dot"></span><span>Online — answers instantly</span></div>
+    </div>
+  </header>
+
+  <div class="messages" id="messages" aria-live="polite"></div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="input-bar">
+    <input id="input" type="text" placeholder="Type your question…" autocomplete="off" maxlength="500">
+    <button class="send-btn" id="send" aria-label="Send message" title="Send (Enter)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+      </svg>
+    </button>
+  </div>
+  <footer>NLTK preprocessing + TF-IDF cosine matching</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var messagesEl = document.getElementById("messages");
+  var chipsEl = document.getElementById("chips");
+  var inputEl = document.getElementById("input");
+  var sendBtn = document.getElementById("send");
+
+  var typingTimer = null;
+  var busy = false;
+
+  function addMessage(text, who, extra) {
+    var row = document.createElement("div");
+    row.className = "row " + who;
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    if (extra && extra.error) bubble.classList.add("error");
+    row.appendChild(bubble);
+    if (extra && extra.match) {
+      var info = document.createElement("div");
+      info.className = "match-info";
+      info.textContent = extra.match;
+      if (extra.conf) {
+        var span = document.createElement("span");
+        span.className = "conf";
+        span.textContent = " " + extra.conf + "% match";
+        info.appendChild(span);
+      }
+      bubble.appendChild(info);
+    }
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return row;
+  }
+
+  function showTyping() {
+    var row = document.createElement("div");
+    row.className = "row bot";
+    row.id = "typingRow";
+    var bubble = document.createElement("div");
+    bubble.className = "bubble typing";
+    bubble.innerHTML = "<span></span><span></span><span></span>";
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function hideTyping() {
+    var row = document.getElementById("typingRow");
+    if (row) row.remove();
+  }
+
+  function setSuggestions(list) {
+    chipsEl.innerHTML = "";
+    (list || []).forEach(function (q) {
+      var btn = document.createElement("button");
+      btn.className = "chip";
+      btn.textContent = q;
+      btn.addEventListener("click", function () {
+        inputEl.value = q;
+        sendMessage();
+      });
+      chipsEl.appendChild(btn);
+    });
+    chipsEl.classList.toggle("hidden", !list || !list.length);
+  }
+
+  function sendMessage() {
+    var text = inputEl.value.trim();
+    if (!text || busy) return;
+    inputEl.value = "";
+    busy = true;
+    sendBtn.disabled = true;
+
+    addMessage(text, "user");
+    showTyping();
+    typingTimer = setTimeout(function () { hideTyping(); addMessage("I'm still here — just a moment…", "bot"); }, 8000);
+
+    fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Server returned HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        clearTimeout(typingTimer);
+        hideTyping();
+        addMessage(data.answer, "bot", {
+          match: data.matched_question ? "Matched FAQ: " + data.matched_question : null,
+          conf: data.matched_question ? Math.round(data.confidence * 100) : null
+        });
+        setSuggestions(data.suggestions);
+      })
+      .catch(function (err) {
+        clearTimeout(typingTimer);
+        hideTyping();
+        addMessage("Sorry, I couldn't reach the server. Please check that the backend is running. (" + err.message + ")", "bot", { error: true });
+      })
+      .then(function () {
+        busy = false;
+        sendBtn.disabled = false;
+        inputEl.focus();
+      });
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  addMessage("Hello! I'm the Acme Store assistant. Ask me about orders, shipping, returns, refunds, payments, or anything else — or tap a suggestion below.", "bot");
+  fetch("/api/faqs")
+    .then(function (r) { return r.json(); })
+    .then(function (faqs) {
+      setSuggestions(faqs.slice(0, 4).map(function (f) { return f.question; }));
+    })
+    .catch(function () {});
+  inputEl.focus();
+})();
+</script>
+</body>
+</html>
